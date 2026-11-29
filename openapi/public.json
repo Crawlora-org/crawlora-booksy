@@ -1,0 +1,2296 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "booksy.Amenity": {
+      "properties": {
+        "key": {
+          "example": "parking",
+          "type": "string"
+        },
+        "label": {
+          "example": "Parking space",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessCategory": {
+      "properties": {
+        "id": {
+          "example": 6,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Barbershop",
+          "type": "string"
+        },
+        "plural_name": {
+          "example": "Barbershops",
+          "type": "string"
+        },
+        "slug": {
+          "example": "barber-shop",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessDetail": {
+      "properties": {
+        "accept_booksy_gift_cards": {
+          "example": false,
+          "type": "boolean"
+        },
+        "accept_booksy_pay": {
+          "example": false,
+          "type": "boolean"
+        },
+        "amenities": {
+          "description": "Amenities and payment methods the business publishes.",
+          "items": {
+            "$ref": "#/definitions/booksy.Amenity"
+          },
+          "type": "array"
+        },
+        "best_of_booksy_badge": {
+          "description": "Badge label the business carries, when any.",
+          "type": "string"
+        },
+        "booking_mode": {
+          "description": "Booking mode and policy text the marketplace shows to clients. No booking\nor availability data is returned.",
+          "example": "A",
+          "type": "string"
+        },
+        "booking_policy": {
+          "example": "Changes allowed up to 2 hours before visit",
+          "type": "string"
+        },
+        "categories": {
+          "description": "Every category the business is filed under, with the website's slugs.",
+          "items": {
+            "$ref": "#/definitions/booksy.BusinessCategory"
+          },
+          "type": "array"
+        },
+        "contact_name": {
+          "description": "ContactName is the record's contact person, present on some records only.",
+          "type": "string"
+        },
+        "credit_cards": {
+          "type": "string"
+        },
+        "description": {
+          "description": "Partner-written description.",
+          "type": "string"
+        },
+        "facebook_link": {
+          "type": "string"
+        },
+        "has_online_services": {
+          "example": false,
+          "type": "boolean"
+        },
+        "has_online_vouchers": {
+          "example": true,
+          "type": "boolean"
+        },
+        "hidden_on_web": {
+          "example": false,
+          "type": "boolean"
+        },
+        "id": {
+          "example": 481342,
+          "type": "integer"
+        },
+        "instagram_link": {
+          "type": "string"
+        },
+        "is_b_listing": {
+          "example": false,
+          "type": "boolean"
+        },
+        "is_recommended": {
+          "example": false,
+          "type": "boolean"
+        },
+        "location": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.BusinessLocation"
+            }
+          ],
+          "description": "Address and coordinates."
+        },
+        "name": {
+          "type": "string"
+        },
+        "new_on_marketplace": {
+          "description": "New-on-marketplace and profile-kind flags.",
+          "example": false,
+          "type": "boolean"
+        },
+        "noindex": {
+          "example": false,
+          "type": "boolean"
+        },
+        "open_hours": {
+          "description": "Opening hours by weekday, plus the partner's note.",
+          "items": {
+            "$ref": "#/definitions/booksy.OpenHour"
+          },
+          "type": "array"
+        },
+        "opening_hours_note": {
+          "type": "string"
+        },
+        "photo": {
+          "description": "Cover photo and logo/thumbnail.",
+          "type": "string"
+        },
+        "pricing_level": {
+          "description": "The partner's price tier, when set.",
+          "type": "string"
+        },
+        "primary_category": {
+          "example": 6,
+          "type": "integer"
+        },
+        "profile_type": {
+          "example": "normal",
+          "type": "string"
+        },
+        "promoted": {
+          "description": "Paid-placement and indexing flags.",
+          "example": true,
+          "type": "boolean"
+        },
+        "promoted_labels": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.PromotedLabels"
+            }
+          ],
+          "description": "Paid-placement disclosure text."
+        },
+        "regions": {
+          "description": "Geographic chain from country down to zip, with numeric ids.",
+          "items": {
+            "$ref": "#/definitions/booksy.Region"
+          },
+          "type": "array"
+        },
+        "reviews_count": {
+          "description": "Aggregate review counters only.",
+          "example": 423,
+          "type": "integer"
+        },
+        "reviews_rank": {
+          "example": 4.955082742316785,
+          "type": "number"
+        },
+        "reviews_stars": {
+          "example": 5,
+          "type": "integer"
+        },
+        "score": {
+          "description": "Ranking score as the detail route reports it.",
+          "example": 8,
+          "type": "number"
+        },
+        "service_categories": {
+          "description": "The complete partner-defined service menu.",
+          "items": {
+            "$ref": "#/definitions/booksy.ServiceCategory"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "flawless-fades-hair-systems-installations",
+          "type": "string"
+        },
+        "staff": {
+          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.",
+          "type": "object"
+        },
+        "staffers": {
+          "description": "Staffers is the record's second staff array, present on some records only.",
+          "type": "object"
+        },
+        "subdomain": {
+          "description": "The business's own subdomain on the website, when it has one.",
+          "example": "flawlessfadesbyyamilo",
+          "type": "string"
+        },
+        "thumbnail_photo": {
+          "type": "string"
+        },
+        "top_services": {
+          "description": "The cheapest and most-booked menu items the app promotes on the profile.",
+          "items": {
+            "$ref": "#/definitions/booksy.BusinessService"
+          },
+          "type": "array"
+        },
+        "url": {
+          "description": "The website's own listing path token:\n<businessId>_<slug>_<categorySlug>_<cityId>_<citySlug>. It is the join key\nbetween this API and the web listing.",
+          "example": "481342_flawless-fades-hair-systems-installations_barber-shop_134763_orlando",
+          "type": "string"
+        },
+        "website": {
+          "description": "Public contact links the partner published.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessLocation": {
+      "properties": {
+        "address": {
+          "description": "Full street address as the partner entered it.",
+          "example": "127 Allen St, New York, 10002",
+          "type": "string"
+        },
+        "city": {
+          "description": "City as the partner entered it.",
+          "example": "New York",
+          "type": "string"
+        },
+        "coordinates": {
+          "$ref": "#/definitions/booksy.Coordinates"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessResponse": {
+      "properties": {
+        "business": {
+          "$ref": "#/definitions/booksy.BusinessDetail"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "legal_footer_visible": {
+          "description": "True when the market wants the legal footer shown on the profile.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessReview": {
+      "properties": {
+        "anonymized": {
+          "example": false,
+          "type": "boolean"
+        },
+        "appointment_date": {
+          "example": "2026-11-13T09:30",
+          "type": "string"
+        },
+        "business_id": {
+          "example": 481342,
+          "type": "integer"
+        },
+        "created": {
+          "example": "2026-11-18T14:42",
+          "type": "string"
+        },
+        "feedback": {
+          "$ref": "#/definitions/booksy.ReviewFeedback"
+        },
+        "id": {
+          "example": 12526615,
+          "type": "integer"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/booksy.ReviewPhotoRef"
+          },
+          "type": "array"
+        },
+        "rating": {
+          "description": "Star rating, 1 to 5 (Booksy's rank).",
+          "example": 5,
+          "type": "integer"
+        },
+        "reply_content": {
+          "description": "The business owner's public reply and when it was last changed.",
+          "type": "string"
+        },
+        "reply_updated": {
+          "example": "2024-10-23T21:11",
+          "type": "string"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/definitions/booksy.ReviewService"
+          },
+          "type": "array"
+        },
+        "source": {
+          "description": "Review source when imported, e.g. GOOGLE; empty for a Booksy review.",
+          "type": "string"
+        },
+        "staff": {
+          "items": {
+            "$ref": "#/definitions/booksy.ReviewStaffer"
+          },
+          "type": "array"
+        },
+        "text": {
+          "description": "Review text; empty for a star-only review.",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "updated": {
+          "example": "2026-11-18T14:42",
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/booksy.ReviewUser"
+        },
+        "verified": {
+          "description": "True when Booksy marks the review as from a verified appointment.",
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessReviewPhotosResponse": {
+      "properties": {
+        "business_id": {
+          "example": 481342,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "photos": {
+          "items": {
+            "$ref": "#/definitions/booksy.ReviewPhoto"
+          },
+          "type": "array"
+        },
+        "total": {
+          "example": 23,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessReviewsResponse": {
+      "properties": {
+        "business": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.ReviewBusiness"
+            }
+          ],
+          "description": "The business summary Booksy attaches to each review (absent on an empty\npage)."
+        },
+        "business_id": {
+          "example": 481342,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "filtered_count": {
+          "description": "Reviews matching rating and staffer_ids.",
+          "example": 430,
+          "type": "integer"
+        },
+        "has_more": {
+          "description": "True when a further page exists (page * page_size < filtered_count).",
+          "example": true,
+          "type": "boolean"
+        },
+        "page": {
+          "description": "The request actually sent.",
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "rating": {
+          "example": "1,2",
+          "type": "string"
+        },
+        "rating_counts": {
+          "$ref": "#/definitions/booksy.ReviewRankCounts"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/booksy.BusinessReview"
+          },
+          "type": "array"
+        },
+        "reviews_count": {
+          "description": "All reviews of the business, unfiltered.",
+          "example": 430,
+          "type": "integer"
+        },
+        "reviews_rank": {
+          "example": 4.9558,
+          "type": "number"
+        },
+        "reviews_stars": {
+          "example": 5,
+          "type": "integer"
+        },
+        "sort": {
+          "enum": [
+            "newest",
+            "oldest",
+            "highest_rated",
+            "lowest_rated"
+          ],
+          "example": "newest",
+          "type": "string"
+        },
+        "staffer_ids": {
+          "example": "1360048",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessService": {
+      "properties": {
+        "category_name": {
+          "description": "The menu category label the partner grouped this service under.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Description as the partner wrote it. Menu copy only; no client or booking\ndata is involved.",
+          "type": "string"
+        },
+        "id": {
+          "example": 3009599,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Specialty Haircut",
+          "type": "string"
+        },
+        "online_service": {
+          "description": "Online and travelling flags are the marketplace's own service attributes.",
+          "example": false,
+          "type": "boolean"
+        },
+        "price": {
+          "description": "Price of the cheapest variant and the app's formatted price line.",
+          "example": 38,
+          "type": "number"
+        },
+        "service_price": {
+          "example": "$38.00",
+          "type": "string"
+        },
+        "traveling_service": {
+          "example": false,
+          "type": "boolean"
+        },
+        "treatment_id": {
+          "description": "The treatment id this service is filed under, when the partner set one.\nPass it to booksy-businesses as treatment.",
+          "example": 363,
+          "type": "integer"
+        },
+        "treatment_name": {
+          "example": "Male Haircut",
+          "type": "string"
+        },
+        "variants": {
+          "description": "Price and duration variants as the app lists them.",
+          "items": {
+            "$ref": "#/definitions/booksy.ServiceVariant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessSummary": {
+      "properties": {
+        "accept_booksy_gift_cards": {
+          "example": false,
+          "type": "boolean"
+        },
+        "accept_booksy_pay": {
+          "example": false,
+          "type": "boolean"
+        },
+        "best_of_booksy_badge": {
+          "description": "Booksy's own badge label, when the business carries one.",
+          "example": "Booksy Recommended",
+          "type": "string"
+        },
+        "contact_name": {
+          "description": "ContactName is the record's contact person, present on some records only.",
+          "type": "string"
+        },
+        "cover_image": {
+          "description": "Cover photo and logo, when the business has them. Image arrays are not\nreturned; these are the first usable URL of each kind.",
+          "type": "string"
+        },
+        "distance": {
+          "description": "Distance in metres from the requested location, when the server computed\none. Null on queries that carry no geographic origin.",
+          "example": 1542,
+          "type": "number"
+        },
+        "has_online_services": {
+          "example": false,
+          "type": "boolean"
+        },
+        "has_online_vouchers": {
+          "example": true,
+          "type": "boolean"
+        },
+        "id": {
+          "example": 481342,
+          "type": "integer"
+        },
+        "is_recommended": {
+          "example": false,
+          "type": "boolean"
+        },
+        "location": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.BusinessLocation"
+            }
+          ],
+          "description": "Address and city."
+        },
+        "logo_image": {
+          "type": "string"
+        },
+        "low_availability": {
+          "description": "Availability hints the app shows as badges. They are the marketplace's own\nflags, not a bookable slot.",
+          "example": false,
+          "type": "boolean"
+        },
+        "max_discount_rate": {
+          "example": 0,
+          "type": "integer"
+        },
+        "name": {
+          "description": "Business name as the partner entered it, including any emoji.",
+          "example": "Flawless Fades & Hair Systems Installations",
+          "type": "string"
+        },
+        "primary_category": {
+          "description": "Top-level category id of the business. Compare it with the requested\ncategory: a category filter matches the category tree, so a child id can\nmatch a parent's primary_category.",
+          "example": 6,
+          "type": "integer"
+        },
+        "promoted": {
+          "description": "Paid placement flags and disclosure labels.",
+          "example": true,
+          "type": "boolean"
+        },
+        "reviews_count": {
+          "description": "Aggregate review counters. Review text and reviewer identities are never\nreturned.",
+          "example": 423,
+          "type": "integer"
+        },
+        "reviews_rank": {
+          "example": 4.955082742316785,
+          "type": "number"
+        },
+        "reviews_stars": {
+          "example": 5,
+          "type": "integer"
+        },
+        "score": {
+          "description": "The listing's own ranking score. Relative to the query, not a rating.",
+          "example": 12065.132,
+          "type": "number"
+        },
+        "staff": {
+          "description": "The business's staff as the record publishes them (names and ids), in\nthe record's own shape: an empty array when the business lists none.",
+          "type": "object"
+        },
+        "staffers": {
+          "description": "Staffers is the record's second staff array, present on some records only.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.BusinessesResponse": {
+      "properties": {
+        "applied_treatment_id": {
+          "description": "The treatment id the upstream echoed on a treatment-filtered listing.",
+          "example": 363,
+          "type": "integer"
+        },
+        "businesses": {
+          "items": {
+            "$ref": "#/definitions/booksy.BusinessSummary"
+          },
+          "type": "array"
+        },
+        "category_id": {
+          "description": "The filters actually sent, echoed so a caller can tell which narrowing was\napplied.",
+          "example": 6,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "has_next_page": {
+          "description": "True when this page was full, which is the only \"more pages\" signal the\nupstream offers. A past-end page is empty with has_next_page=false.",
+          "example": true,
+          "type": "boolean"
+        },
+        "location": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.LocationDetails"
+            }
+          ],
+          "description": "The geo node the server resolved. Read this instead of assuming\nlocation_name was applied: an unknown name silently resolves to the\ncountry node."
+        },
+        "location_id": {
+          "description": "The location inputs the caller supplied, echoed unchanged.",
+          "example": 30067,
+          "type": "integer"
+        },
+        "location_name": {
+          "example": "New York City",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "promoted_labels": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.PromotedLabels"
+            }
+          ],
+          "description": "Paid-placement disclosure text for this market."
+        },
+        "query": {
+          "example": "braids",
+          "type": "string"
+        },
+        "total": {
+          "description": "The marketplace's total match count. It saturates at 10000, so\ntotal_capped reports when the number is a ceiling rather than an exact\ncount.",
+          "example": 647,
+          "type": "integer"
+        },
+        "total_capped": {
+          "example": false,
+          "type": "boolean"
+        },
+        "treatment_id": {
+          "example": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "description": "The complete top-level category enum for this market, in the upstream's own\norder.",
+          "items": {
+            "$ref": "#/definitions/booksy.Category"
+          },
+          "type": "array"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.Category": {
+      "properties": {
+        "icon": {
+          "type": "string"
+        },
+        "id": {
+          "example": 6,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Barber",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.Coordinates": {
+      "properties": {
+        "latitude": {
+          "example": 40.712784,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -74.005941,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.LocationDetails": {
+      "properties": {
+        "businesses_count": {
+          "description": "The node's own business count as the upstream reports it, when present.",
+          "example": 135,
+          "type": "integer"
+        },
+        "child_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "full_name": {
+          "description": "Fully qualified name, e.g. \"New York, NY\".",
+          "example": "New York, NY",
+          "type": "string"
+        },
+        "id": {
+          "example": 30067,
+          "type": "integer"
+        },
+        "latitude": {
+          "example": 40.712784,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -74.005941,
+          "type": "number"
+        },
+        "name": {
+          "description": "Display name, e.g. \"New York City\".",
+          "example": "New York City",
+          "type": "string"
+        },
+        "parent_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "example": "new-york-city",
+          "type": "string"
+        },
+        "type": {
+          "description": "Node type: country, state, county, metropolis, city or zip. A geo search\nresolves to country because it filters by distance instead of resolving a\ncity.",
+          "example": "city",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.OpenHour": {
+      "properties": {
+        "day_of_week": {
+          "example": 1,
+          "type": "integer"
+        },
+        "open_from": {
+          "example": "09:00",
+          "type": "string"
+        },
+        "open_till": {
+          "example": "19:00",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.PromotedLabels": {
+      "properties": {
+        "promoted_hint": {
+          "type": "string"
+        },
+        "promoted_label": {
+          "example": "Promoted",
+          "type": "string"
+        },
+        "recommended_hint": {
+          "type": "string"
+        },
+        "recommended_label": {
+          "example": "Booksy Recommended",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.Region": {
+      "properties": {
+        "full_name": {
+          "example": "Orlando, FL",
+          "type": "string"
+        },
+        "id": {
+          "example": 134763,
+          "type": "integer"
+        },
+        "latitude": {
+          "example": 28.4943825,
+          "type": "number"
+        },
+        "longitude": {
+          "example": -81.3755824707769,
+          "type": "number"
+        },
+        "name": {
+          "example": "Orlando",
+          "type": "string"
+        },
+        "slug": {
+          "example": "orlando",
+          "type": "string"
+        },
+        "type": {
+          "example": "city",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewBusiness": {
+      "properties": {
+        "full_address": {
+          "example": "1801 Sandy Creek Ln, 32826 Orlando",
+          "type": "string"
+        },
+        "id": {
+          "example": 481342,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "reviews_count": {
+          "example": 430,
+          "type": "integer"
+        },
+        "reviews_stars": {
+          "example": 5,
+          "type": "integer"
+        },
+        "thumbnail_photo": {
+          "type": "string"
+        },
+        "url": {
+          "example": "481342_flawless-fades-hair-systems-installations_barber-shop_134763_orlando",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewFeedback": {
+      "properties": {
+        "inappropriate": {
+          "example": 0,
+          "type": "integer"
+        },
+        "no": {
+          "example": 1,
+          "type": "integer"
+        },
+        "yes": {
+          "example": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewPhoto": {
+      "properties": {
+        "id": {
+          "example": 924153,
+          "type": "integer"
+        },
+        "review": {
+          "$ref": "#/definitions/booksy.ReviewPhotoReview"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewPhotoRef": {
+      "properties": {
+        "id": {
+          "example": 748567,
+          "type": "integer"
+        },
+        "published": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewPhotoReview": {
+      "properties": {
+        "created": {
+          "example": "2025-11-14T18:24",
+          "type": "string"
+        },
+        "id": {
+          "example": 9751688,
+          "type": "integer"
+        },
+        "rating": {
+          "example": 5,
+          "type": "integer"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/definitions/booksy.ReviewService"
+          },
+          "type": "array"
+        },
+        "staff": {
+          "items": {
+            "$ref": "#/definitions/booksy.ReviewStaffer"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/booksy.ReviewUser"
+        },
+        "verified": {
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewRankCounts": {
+      "properties": {
+        "1": {
+          "example": 4,
+          "type": "integer"
+        },
+        "2": {
+          "example": 0,
+          "type": "integer"
+        },
+        "3": {
+          "example": 0,
+          "type": "integer"
+        },
+        "4": {
+          "example": 3,
+          "type": "integer"
+        },
+        "5": {
+          "example": 423,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewService": {
+      "properties": {
+        "id": {
+          "example": 2990110,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Beard Maintenance",
+          "type": "string"
+        },
+        "service_variant_id": {
+          "example": 12580267,
+          "type": "integer"
+        },
+        "treatment_id": {
+          "example": 368,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewStaffer": {
+      "properties": {
+        "id": {
+          "example": 1360048,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Edgar (Orlando Location)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ReviewUser": {
+      "properties": {
+        "avatar": {
+          "type": "string"
+        },
+        "first_name": {
+          "example": "Luis",
+          "type": "string"
+        },
+        "id": {
+          "example": 18427179,
+          "type": "integer"
+        },
+        "last_name": {
+          "example": "B…",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ServiceCategory": {
+      "properties": {
+        "id": {
+          "example": 214180,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Popular Services",
+          "type": "string"
+        },
+        "order": {
+          "example": 1,
+          "type": "integer"
+        },
+        "services": {
+          "items": {
+            "$ref": "#/definitions/booksy.BusinessService"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ServiceVariant": {
+      "properties": {
+        "duration": {
+          "example": 30,
+          "type": "integer"
+        },
+        "id": {
+          "example": 12704177,
+          "type": "integer"
+        },
+        "price": {
+          "example": 38,
+          "type": "number"
+        },
+        "service_price": {
+          "description": "Formatted price as the app prints it, including any \"+\" marker.",
+          "example": "$38.00",
+          "type": "string"
+        },
+        "type": {
+          "example": "S",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.SuggestedBusiness": {
+      "properties": {
+        "address": {
+          "example": "Old kings rd, Jacksonville, 32257",
+          "type": "string"
+        },
+        "id": {
+          "example": 288033,
+          "type": "integer"
+        },
+        "is_b_listing": {
+          "description": "True when the record is a bare listing rather than a full profile.",
+          "example": true,
+          "type": "boolean"
+        },
+        "name": {
+          "example": "Haircut",
+          "type": "string"
+        },
+        "slug": {
+          "example": "haircut",
+          "type": "string"
+        },
+        "url": {
+          "description": "The website's own listing path token.",
+          "example": "288033_haircut_barber-shop_15697_jacksonville",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.Suggestion": {
+      "properties": {
+        "business": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.SuggestedBusiness"
+            }
+          ],
+          "description": "Present when object_type is business."
+        },
+        "label": {
+          "example": "Male Haircut",
+          "type": "string"
+        },
+        "object_type": {
+          "description": "\"treatment\" or \"business\".",
+          "example": "treatment",
+          "type": "string"
+        },
+        "treatment": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/booksy.Treatment"
+            }
+          ],
+          "description": "Present when object_type is treatment."
+        }
+      },
+      "type": "object"
+    },
+    "booksy.Treatment": {
+      "properties": {
+        "id": {
+          "example": 363,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Male Haircut",
+          "type": "string"
+        },
+        "slug": {
+          "example": "male-haircut",
+          "type": "string"
+        },
+        "type": {
+          "description": "The upstream's object type marker, \"T\" for a treatment.",
+          "example": "T",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.TreatmentHintsResponse": {
+      "properties": {
+        "business_count": {
+          "example": 10,
+          "type": "integer"
+        },
+        "category_suggestion_count": {
+          "description": "The upstream's own category-suggestion counter, passed through.",
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "query": {
+          "example": "haircut",
+          "type": "string"
+        },
+        "query_driven": {
+          "description": "Always true, and stated so a caller cannot mistake this for a taxonomy: the\nupstream route is query-driven, so a query returns the treatments and\nbusinesses it matches, never the complete treatment id space.",
+          "example": true,
+          "type": "boolean"
+        },
+        "suggestions": {
+          "description": "The hints themselves, in the upstream's order.",
+          "items": {
+            "$ref": "#/definitions/booksy.Suggestion"
+          },
+          "type": "array"
+        },
+        "treatment_count": {
+          "description": "How many of the suggestions are treatments. The rest are businesses.",
+          "example": 6,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.TreatmentRecord": {
+      "properties": {
+        "id": {
+          "example": 363,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Male Haircut",
+          "type": "string"
+        },
+        "slug": {
+          "example": "male-haircut",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.TreatmentsResponse": {
+      "properties": {
+        "category": {
+          "description": "Category is the requested category id, absent on the unscoped list.",
+          "type": "integer"
+        },
+        "count": {
+          "description": "Count is how many treatments this response carries.",
+          "example": 18,
+          "type": "integer"
+        },
+        "country": {
+          "example": "us",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Limit is the effective limit sent upstream.",
+          "example": 40,
+          "type": "integer"
+        },
+        "treatments": {
+          "description": "Treatments in the upstream's own ranking order.",
+          "items": {
+            "$ref": "#/definitions/booksy.TreatmentRecord"
+          },
+          "type": "array"
+        },
+        "truncated": {
+          "description": "Truncated is true when the upstream returned exactly the requested limit,\nwhich is the only \"there may be more\" signal this route offers: it has no\npage, offset or cursor parameter. A category with a smaller set than the\nlimit cannot be truncated.",
+          "example": false,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.businessResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.BusinessResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.businessReviewPhotosResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.BusinessReviewPhotosResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.businessReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.BusinessReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.businessesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.BusinessesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.treatmentHintsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.TreatmentHintsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.treatmentsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/booksy.TreatmentsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/booksy/business": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Booksy (booksy.com) business: name, slug, description, the website's own listing path token (`<businessId>_<slug>_<categorySlug>_<cityId>_<citySlug>`, served by the app and usable to join the two surfaces), every category with its web slug, the geographic chain from country down to zip with numeric ids, address and coordinates, cover and logo images, the complete partner-defined service menu with prices and durations, opening hours, amenities, booking policy text, public contact links and aggregate review scores. This is the Android app's JSON detail route (`/core/v2/customer_api/businesses/{id}/`), so one business costs a few tens of kilobytes instead of a rendered page. An unknown id is a 404. The record's staff array and contact name are returned as the app publishes them (staff is an empty array when the business lists none). Review text and reviewer identities are served by booksy-business-reviews; client records and any availability, booking or payment data are never returned.",
+        "operationId": "booksy-business",
+        "parameters": [
+          {
+            "description": "Numeric Booksy business id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 481342
+          },
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.businessResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one Booksy business's detail record",
+        "tags": [
+          "booksy"
+        ]
+      }
+    },
+    "/booksy/business-review-photos": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the customer photos attached to a Booksy (booksy.com) business's reviews, from the app's own `/core/v2/customer_api/businesses/{id}/review_photos/` route: each photo's id and URL with the review it belongs to (review id, date, text, star rating, verified flag, the reviewer's id, first name, last name and avatar as Booksy publishes them, the services and the staff). total is the business's photo count. Offset paging: page from 1 to 1000 and page_size from 1 to 100 (default 20; Booksy rejects more than 100); a page past the end is an empty list. An unknown business id is a 404.",
+        "operationId": "booksy-business-review-photos",
+        "parameters": [
+          {
+            "description": "Numeric Booksy business id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 481342
+          },
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "1-based page, default 1, maximum 1000",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Photos per page, default 20, maximum 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.businessReviewPhotosResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the customer photos attached to a Booksy business's reviews",
+        "tags": [
+          "booksy"
+        ]
+      }
+    },
+    "/booksy/business-reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a Booksy (booksy.com) business's published reviews from the Android customer app's own JSON API (`/core/v2/customer_api/businesses/{id}/reviews/`): each review's id, star rating, title and text, created/updated/appointment dates, the verified and anonymized flags, the import source when there is one, the reviewer as Booksy publishes them (user id, first name, last-name initial, avatar), the services the appointment included (with treatment and variant ids), the staff the review names (with the ids staffer_ids takes), attached photos, helpfulness votes and the owner's public reply with its date. The page also carries the business summary, the total review count, average rank and stars, per-star counts and the filtered count. Filters are the ones the app's review screen sends: sort (newest default, oldest, highest_rated, lowest_rated), rating (comma-separated stars 1 to 5) and staffer_ids (comma-separated staff ids from a previous page). Offset paging: page from 1 to 1000 and page_size from 1 to 100 (default 20); a page past the end is an honest empty list with the counts intact, and has_more reports a further page. An unknown business id is a 404. Use booksy-business-review-photos for the photo gallery across all reviews.",
+        "operationId": "booksy-business-reviews",
+        "parameters": [
+          {
+            "description": "Numeric Booksy business id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "integer",
+            "x-example": 481342
+          },
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "1-based page, default 1, maximum 1000",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Reviews per page, default 20, maximum 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Review order; newest is the default",
+            "enum": [
+              "newest",
+              "oldest",
+              "highest_rated",
+              "lowest_rated"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "newest"
+          },
+          {
+            "description": "Star ratings to keep, comma-separated values 1 to 5",
+            "in": "query",
+            "name": "rating",
+            "type": "string",
+            "x-example": "1,2"
+          },
+          {
+            "description": "Staff ids from reviews[].staff[].id, comma-separated, at most 50",
+            "in": "query",
+            "name": "staffer_ids",
+            "type": "string",
+            "x-example": "1360048"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.businessReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List one Booksy business's reviews",
+        "tags": [
+          "booksy"
+        ]
+      }
+    },
+    "/booksy/businesses": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of Booksy's (booksy.com) salon and barber marketplace for a country, filtered by a top-level category, a treatment id or a free-text query, and optionally scoped to a location. This reads the Android customer app's own JSON API (`https://{country}.booksy.com/core/v2/customer_api/businesses/`), which is offset-paginated: page_size is honoured up to 100 (larger values are silently clamped, so they are rejected here) and total is the marketplace's own match count. total saturates at 10000, and total_capped reports when the number is a ceiling rather than an exact count. category and treatment are INTEGER ids — a slug is rejected upstream — taken from booksy-categories and booksy-treatment-hints respectively; they may be combined. The listing filters the app's own client sends are supported as well: sort_order (distance, score, top_rated, by_ids — by_ids requires business_ids and returns the businesses in the order supplied; score is the default ranking and returns the same order as no sort_order), gender (M, F, R — it reorders the page for a stated client gender but does not filter it, so total is unchanged, and an unrecognised value is rejected here because Booksy silently ignores it), open_now, has_special_offers, has_online_services, accept_booksy_pay, accept_booksy_gift_cards and has_traveling_services (booleans that restrict the page to businesses open now, running an offer, selling online, taking Booksy Pay, taking gift cards or travelling to the client; open_now is sent upstream as 1/0 because Booksy rejects true/false on it, and the other five take the true/false spelling), and business_ids (a comma-separated bulk lookup of at most 100 ids, which also satisfies the requirement for one of category, treatment or query). location_id and location_name are alternatives, and an unknown location_name is not an error: the server silently falls back to the whole country, so read the response's location node instead of assuming the name was applied. A page past the end is an honest empty businesses array with total intact; page 0 is rejected. Records carry catalogue metadata, geo, promotion flags and aggregate review scores only — never reviews, reviewer identities, staff or availability. Each record also carries the business staff array exactly as the app publishes it (an empty array when none is listed).",
+        "operationId": "booksy-businesses",
+        "parameters": [
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "1-based page number, default 1",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Records per page, default 20, maximum 100",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Top-level category id from booksy-categories (integer, not a slug)",
+            "in": "query",
+            "name": "category",
+            "type": "integer",
+            "x-example": 6
+          },
+          {
+            "description": "Treatment id from booksy-treatment-hints (integer, not a slug)",
+            "in": "query",
+            "name": "treatment",
+            "type": "integer",
+            "x-example": 363
+          },
+          {
+            "description": "Free-text search term; at least one of category, treatment or query is required",
+            "in": "query",
+            "name": "query",
+            "type": "string",
+            "x-example": "braids"
+          },
+          {
+            "description": "Booksy location id, e.g. 30067 for New York City",
+            "in": "query",
+            "name": "location_id",
+            "type": "integer",
+            "x-example": 30067
+          },
+          {
+            "description": "Location name for the server to resolve, e.g. New York City",
+            "in": "query",
+            "name": "location_name",
+            "type": "string",
+            "x-example": "New York City"
+          },
+          {
+            "description": "Listing order; distance needs a location, score is the default ranking, by_ids requires business_ids",
+            "enum": [
+              "distance",
+              "score",
+              "top_rated",
+              "by_ids"
+            ],
+            "in": "query",
+            "name": "sort_order",
+            "type": "string",
+            "x-example": "distance"
+          },
+          {
+            "description": "Ranking personalisation for a stated client gender; reorders but does not filter",
+            "enum": [
+              "M",
+              "F",
+              "R"
+            ],
+            "in": "query",
+            "name": "gender",
+            "type": "string",
+            "x-example": "F"
+          },
+          {
+            "description": "Only businesses open now",
+            "in": "query",
+            "name": "open_now",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses running a special offer",
+            "in": "query",
+            "name": "has_special_offers",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses with online services",
+            "in": "query",
+            "name": "has_online_services",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses that accept Booksy Pay",
+            "in": "query",
+            "name": "accept_booksy_pay",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses that accept Booksy gift cards",
+            "in": "query",
+            "name": "accept_booksy_gift_cards",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Only businesses with traveling (mobile) services",
+            "in": "query",
+            "name": "has_traveling_services",
+            "type": "boolean",
+            "x-example": true
+          },
+          {
+            "description": "Comma-separated business ids for a bulk lookup, at most 100; required with sort_order=by_ids",
+            "in": "query",
+            "name": "business_ids",
+            "type": "string",
+            "x-example": "421547,646877"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.businessesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List and filter Booksy businesses in one market",
+        "tags": [
+          "booksy"
+        ]
+      }
+    },
+    "/booksy/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Booksy's (booksy.com) complete top-level marketplace category enum for one market, in the upstream's own order, with each category's integer id, name and icon URL. This is the discovery endpoint for the category parameter of booksy-businesses: the 18 values are every top-level search category the marketplace publishes (Hair 1, Nails 3, Massage 4, Wellness and spa 5, Barber 6, Skin care 7, Makeup 9, Pet services 11, Home services 17, Brows and lashes 177, Tattoos 179, Medical aesthetics 183, Dental and orthodontics 184, Hair removal 187, Piercing 190, Braids and locs 657, Health and fitness 658, Professional services 659), verified live for both the US and GB hosts. The list is returned as the host publishes it rather than from a pinned constant, so a taxonomy change is visible. Takes no parameters beyond the market.",
+        "operationId": "booksy-categories",
+        "parameters": [
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Booksy's complete top-level category enum",
+        "tags": [
+          "booksy"
+        ]
+      }
+    },
+    "/booksy/treatment-hints": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the treatments and businesses Booksy's (booksy.com) app API suggests for one search text, with each treatment's integer id, name, slug and type, and each suggested business's id, name, slug, web path token and address. This is the discovery step for the treatment parameter of booksy-businesses, and it is the only treatment-id surface the app API exposes. It is query-driven, not a complete value space: the response says query_driven=true because the upstream returns only what the query matches, and no route found returns the full treatment taxonomy, so a treatment id outside these answers can exist. Prefer seeding it with the service name you want (haircut, braids, nails, massage). A query that matches nothing answers an empty suggestions array rather than an error; a blank query is rejected.",
+        "operationId": "booksy-treatment-hints",
+        "parameters": [
+          {
+            "description": "Search text that seeds the hint lookup",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "haircut"
+          },
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.treatmentHintsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Booksy treatment ids for a query",
+        "tags": [
+          "booksy"
+        ]
+      }
+    },
+    "/booksy/treatments": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the treatment ids Booksy's (booksy.com) Android app lists for one top-level category, in the upstream's own ranking order, with each treatment's integer id, name and slug. This is the category-scoped discovery step for the treatment parameter of booksy-businesses: combine the category with one of these treatments to filter a listing, and category 6 with treatment 363 returns the Male Haircut subset of the Barber marketplace. Pass a category id from booksy-categories; omit it for the upstream's unscoped popular list, which mixes categories. limit is 1 to 40, the upstream's own cap. The route has no page, offset or cursor parameter, so a category that publishes more treatments than the limit cannot be read past it: truncated=true means the upstream returned exactly the limit, which is the only signal that more may exist (Hair and Health and fitness both sit at 40). A category with no treatments or an unknown category id answers an honest empty list, not an error. For query-driven discovery by free text use booksy-treatment-hints instead.",
+        "operationId": "booksy-treatments",
+        "parameters": [
+          {
+            "description": "Top-level category id from booksy-categories (integer, not a slug)",
+            "in": "query",
+            "name": "category",
+            "type": "integer",
+            "x-example": 6
+          },
+          {
+            "description": "Treatments to return, 1 to 40; defaults to 40, the upstream cap",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 40
+          },
+          {
+            "description": "Market host",
+            "enum": [
+              "ar",
+              "au",
+              "br",
+              "ca",
+              "cl",
+              "co",
+              "de",
+              "es",
+              "fr",
+              "gb",
+              "ie",
+              "it",
+              "mx",
+              "nl",
+              "pl",
+              "pt",
+              "us",
+              "za"
+            ],
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "us"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/booksy.treatmentsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Booksy treatment ids for one category",
+        "tags": [
+          "booksy"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "booksy"
+    }
+  ]
+}

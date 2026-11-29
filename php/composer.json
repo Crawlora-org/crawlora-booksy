@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/booksy",
+  "description": "Crawlora Booksy API client with 7 endpoints for public business search, categories, services, and reviews",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "booksy",
+    "booksy-api",
+    "booksy-scraper",
+    "booksy-data",
+    "booksy-public-business-search",
+    "booksy-categories",
+    "booksy-services",
+    "booksy-reviews"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Booksy\\": "src/Crawlora/Booksy/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Booksy\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=booksy-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-booksy",
+    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=booksy-php-api-docs"
+  }
+}

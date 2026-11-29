@@ -1,0 +1,904 @@
+{
+  "platform": "booksy",
+  "operationCount": 7,
+  "operationIds": [
+    "booksy-business",
+    "booksy-business-review-photos",
+    "booksy-business-reviews",
+    "booksy-businesses",
+    "booksy-categories",
+    "booksy-treatment-hints",
+    "booksy-treatments"
+  ],
+  "methods": {
+    "business": "booksy-business",
+    "business_review_photos": "booksy-business-review-photos",
+    "business_reviews": "booksy-business-reviews",
+    "businesses": "booksy-businesses",
+    "categories": "booksy-categories",
+    "treatment_hints": "booksy-treatment-hints",
+    "treatments": "booksy-treatments"
+  },
+  "operations": {
+    "booksy-business": {
+      "id": "booksy-business",
+      "method": "GET",
+      "path": "/booksy/business",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Booksy business id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 481342
+        },
+        {
+          "description": "Market host",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "booksy-business-review-photos": {
+      "id": "booksy-business-review-photos",
+      "method": "GET",
+      "path": "/booksy/business-review-photos",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Booksy business id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 481342
+        },
+        {
+          "description": "Market host",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "1-based page, default 1, maximum 1000",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Photos per page, default 20, maximum 100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "booksy-business-reviews": {
+      "id": "booksy-business-reviews",
+      "method": "GET",
+      "path": "/booksy/business-reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "newest",
+            "oldest",
+            "highest_rated",
+            "lowest_rated"
+          ]
+        },
+        {
+          "name": "rating",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "staffer_ids",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric Booksy business id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "integer",
+          "x-example": 481342
+        },
+        {
+          "description": "Market host",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "1-based page, default 1, maximum 1000",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Reviews per page, default 20, maximum 100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Review order; newest is the default",
+          "enum": [
+            "newest",
+            "oldest",
+            "highest_rated",
+            "lowest_rated"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "newest"
+        },
+        {
+          "description": "Star ratings to keep, comma-separated values 1 to 5",
+          "in": "query",
+          "name": "rating",
+          "type": "string",
+          "x-example": "1,2"
+        },
+        {
+          "description": "Staff ids from reviews[].staff[].id, comma-separated, at most 50",
+          "in": "query",
+          "name": "staffer_ids",
+          "type": "string",
+          "x-example": "1360048"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "booksy-businesses": {
+      "id": "booksy-businesses",
+      "method": "GET",
+      "path": "/booksy/businesses",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "treatment",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "location_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "location_name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_order",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "distance",
+            "score",
+            "top_rated",
+            "by_ids"
+          ]
+        },
+        {
+          "name": "gender",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "M",
+            "F",
+            "R"
+          ]
+        },
+        {
+          "name": "open_now",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "has_special_offers",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "has_online_services",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "accept_booksy_pay",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "accept_booksy_gift_cards",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "has_traveling_services",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "business_ids",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Market host",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        },
+        {
+          "description": "1-based page number, default 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Records per page, default 20, maximum 100",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Top-level category id from booksy-categories (integer, not a slug)",
+          "in": "query",
+          "name": "category",
+          "type": "integer",
+          "x-example": 6
+        },
+        {
+          "description": "Treatment id from booksy-treatment-hints (integer, not a slug)",
+          "in": "query",
+          "name": "treatment",
+          "type": "integer",
+          "x-example": 363
+        },
+        {
+          "description": "Free-text search term; at least one of category, treatment or query is required",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "braids"
+        },
+        {
+          "description": "Booksy location id, e.g. 30067 for New York City",
+          "in": "query",
+          "name": "location_id",
+          "type": "integer",
+          "x-example": 30067
+        },
+        {
+          "description": "Location name for the server to resolve, e.g. New York City",
+          "in": "query",
+          "name": "location_name",
+          "type": "string",
+          "x-example": "New York City"
+        },
+        {
+          "description": "Listing order; distance needs a location, score is the default ranking, by_ids requires business_ids",
+          "enum": [
+            "distance",
+            "score",
+            "top_rated",
+            "by_ids"
+          ],
+          "in": "query",
+          "name": "sort_order",
+          "type": "string",
+          "x-example": "distance"
+        },
+        {
+          "description": "Ranking personalisation for a stated client gender; reorders but does not filter",
+          "enum": [
+            "M",
+            "F",
+            "R"
+          ],
+          "in": "query",
+          "name": "gender",
+          "type": "string",
+          "x-example": "F"
+        },
+        {
+          "description": "Only businesses open now",
+          "in": "query",
+          "name": "open_now",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Only businesses running a special offer",
+          "in": "query",
+          "name": "has_special_offers",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Only businesses with online services",
+          "in": "query",
+          "name": "has_online_services",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Only businesses that accept Booksy Pay",
+          "in": "query",
+          "name": "accept_booksy_pay",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Only businesses that accept Booksy gift cards",
+          "in": "query",
+          "name": "accept_booksy_gift_cards",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Only businesses with traveling (mobile) services",
+          "in": "query",
+          "name": "has_traveling_services",
+          "type": "boolean",
+          "x-example": true
+        },
+        {
+          "description": "Comma-separated business ids for a bulk lookup, at most 100; required with sort_order=by_ids",
+          "in": "query",
+          "name": "business_ids",
+          "type": "string",
+          "x-example": "421547,646877"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "booksy-categories": {
+      "id": "booksy-categories",
+      "method": "GET",
+      "path": "/booksy/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Market host",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "booksy-treatment-hints": {
+      "id": "booksy-treatment-hints",
+      "method": "GET",
+      "path": "/booksy/treatment-hints",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search text that seeds the hint lookup",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "haircut"
+        },
+        {
+          "description": "Market host",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "booksy-treatments": {
+      "id": "booksy-treatments",
+      "method": "GET",
+      "path": "/booksy/treatments",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Top-level category id from booksy-categories (integer, not a slug)",
+          "in": "query",
+          "name": "category",
+          "type": "integer",
+          "x-example": 6
+        },
+        {
+          "description": "Treatments to return, 1 to 40; defaults to 40, the upstream cap",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 40
+        },
+        {
+          "description": "Market host",
+          "enum": [
+            "ar",
+            "au",
+            "br",
+            "ca",
+            "cl",
+            "co",
+            "de",
+            "es",
+            "fr",
+            "gb",
+            "ie",
+            "it",
+            "mx",
+            "nl",
+            "pl",
+            "pt",
+            "us",
+            "za"
+          ],
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "us"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
