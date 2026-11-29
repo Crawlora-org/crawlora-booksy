@@ -9,7 +9,7 @@ import {
 
 export class BooksyClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-booksy-js/0.1.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-booksy-js/0.2.0" });
     this["business"] = (...args) => this.request("booksy-business", ...args);
     this["businessReviewPhotos"] = (...args) => this.request("booksy-business-review-photos", ...args);
     this["businessReviews"] = (...args) => this.request("booksy-business-reviews", ...args);
@@ -29,5 +29,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export default BooksyClient;

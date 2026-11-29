@@ -31,11 +31,7 @@ pub struct ModelBooksyBusinessCategory {
     pub id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "plural_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "plural_name", default, skip_serializing_if = "Option::is_none")]
     pub plural_name: Option<String>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
@@ -45,185 +41,77 @@ pub struct ModelBooksyBusinessCategory {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyBusinessDetail {
-    #[serde(
-        rename = "accept_booksy_gift_cards",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "accept_booksy_gift_cards", default, skip_serializing_if = "Option::is_none")]
     pub accept_booksy_gift_cards: Option<bool>,
-    #[serde(
-        rename = "accept_booksy_pay",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "accept_booksy_pay", default, skip_serializing_if = "Option::is_none")]
     pub accept_booksy_pay: Option<bool>,
     #[serde(rename = "amenities", default, skip_serializing_if = "Option::is_none")]
     pub amenities: Option<Vec<ModelBooksyAmenity>>,
-    #[serde(
-        rename = "best_of_booksy_badge",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "best_of_booksy_badge", default, skip_serializing_if = "Option::is_none")]
     pub best_of_booksy_badge: Option<String>,
-    #[serde(
-        rename = "booking_mode",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "booking_mode", default, skip_serializing_if = "Option::is_none")]
     pub booking_mode: Option<String>,
-    #[serde(
-        rename = "booking_policy",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "booking_policy", default, skip_serializing_if = "Option::is_none")]
     pub booking_policy: Option<String>,
-    #[serde(
-        rename = "categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
     pub categories: Option<Vec<ModelBooksyBusinessCategory>>,
-    #[serde(
-        rename = "contact_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "contact_name", default, skip_serializing_if = "Option::is_none")]
     pub contact_name: Option<String>,
-    #[serde(
-        rename = "credit_cards",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "credit_cards", default, skip_serializing_if = "Option::is_none")]
     pub credit_cards: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    #[serde(
-        rename = "facebook_link",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "facebook_link", default, skip_serializing_if = "Option::is_none")]
     pub facebook_link: Option<String>,
-    #[serde(
-        rename = "has_online_services",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_online_services", default, skip_serializing_if = "Option::is_none")]
     pub has_online_services: Option<bool>,
-    #[serde(
-        rename = "has_online_vouchers",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_online_vouchers", default, skip_serializing_if = "Option::is_none")]
     pub has_online_vouchers: Option<bool>,
-    #[serde(
-        rename = "hidden_on_web",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "hidden_on_web", default, skip_serializing_if = "Option::is_none")]
     pub hidden_on_web: Option<bool>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(
-        rename = "instagram_link",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "instagram_link", default, skip_serializing_if = "Option::is_none")]
     pub instagram_link: Option<String>,
-    #[serde(
-        rename = "is_b_listing",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_b_listing", default, skip_serializing_if = "Option::is_none")]
     pub is_b_listing: Option<bool>,
-    #[serde(
-        rename = "is_recommended",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_recommended", default, skip_serializing_if = "Option::is_none")]
     pub is_recommended: Option<bool>,
     #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
     pub location: Option<ModelBooksyBusinessLocation>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "new_on_marketplace",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "new_on_marketplace", default, skip_serializing_if = "Option::is_none")]
     pub new_on_marketplace: Option<bool>,
     #[serde(rename = "noindex", default, skip_serializing_if = "Option::is_none")]
     pub noindex: Option<bool>,
-    #[serde(
-        rename = "open_hours",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "open_hours", default, skip_serializing_if = "Option::is_none")]
     pub open_hours: Option<Vec<ModelBooksyOpenHour>>,
-    #[serde(
-        rename = "opening_hours_note",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "opening_hours_note", default, skip_serializing_if = "Option::is_none")]
     pub opening_hours_note: Option<String>,
     #[serde(rename = "photo", default, skip_serializing_if = "Option::is_none")]
     pub photo: Option<String>,
-    #[serde(
-        rename = "pricing_level",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "pricing_level", default, skip_serializing_if = "Option::is_none")]
     pub pricing_level: Option<String>,
-    #[serde(
-        rename = "primary_category",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "primary_category", default, skip_serializing_if = "Option::is_none")]
     pub primary_category: Option<i64>,
-    #[serde(
-        rename = "profile_type",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "profile_type", default, skip_serializing_if = "Option::is_none")]
     pub profile_type: Option<String>,
     #[serde(rename = "promoted", default, skip_serializing_if = "Option::is_none")]
     pub promoted: Option<bool>,
-    #[serde(
-        rename = "promoted_labels",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "promoted_labels", default, skip_serializing_if = "Option::is_none")]
     pub promoted_labels: Option<ModelBooksyPromotedLabels>,
     #[serde(rename = "regions", default, skip_serializing_if = "Option::is_none")]
     pub regions: Option<Vec<ModelBooksyRegion>>,
-    #[serde(
-        rename = "reviews_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_count", default, skip_serializing_if = "Option::is_none")]
     pub reviews_count: Option<i64>,
-    #[serde(
-        rename = "reviews_rank",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_rank", default, skip_serializing_if = "Option::is_none")]
     pub reviews_rank: Option<f64>,
-    #[serde(
-        rename = "reviews_stars",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_stars", default, skip_serializing_if = "Option::is_none")]
     pub reviews_stars: Option<i64>,
     #[serde(rename = "score", default, skip_serializing_if = "Option::is_none")]
     pub score: Option<f64>,
-    #[serde(
-        rename = "service_categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "service_categories", default, skip_serializing_if = "Option::is_none")]
     pub service_categories: Option<Vec<ModelBooksyServiceCategory>>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
@@ -233,17 +121,9 @@ pub struct ModelBooksyBusinessDetail {
     pub staffers: Option<serde_json::Value>,
     #[serde(rename = "subdomain", default, skip_serializing_if = "Option::is_none")]
     pub subdomain: Option<String>,
-    #[serde(
-        rename = "thumbnail_photo",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "thumbnail_photo", default, skip_serializing_if = "Option::is_none")]
     pub thumbnail_photo: Option<String>,
-    #[serde(
-        rename = "top_services",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "top_services", default, skip_serializing_if = "Option::is_none")]
     pub top_services: Option<Vec<ModelBooksyBusinessService>>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -259,11 +139,7 @@ pub struct ModelBooksyBusinessLocation {
     pub address: Option<String>,
     #[serde(rename = "city", default, skip_serializing_if = "Option::is_none")]
     pub city: Option<String>,
-    #[serde(
-        rename = "coordinates",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "coordinates", default, skip_serializing_if = "Option::is_none")]
     pub coordinates: Option<ModelBooksyCoordinates>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -275,11 +151,7 @@ pub struct ModelBooksyBusinessResponse {
     pub business: Option<ModelBooksyBusinessDetail>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(
-        rename = "legal_footer_visible",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "legal_footer_visible", default, skip_serializing_if = "Option::is_none")]
     pub legal_footer_visible: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -287,23 +159,11 @@ pub struct ModelBooksyBusinessResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyBusinessReview {
-    #[serde(
-        rename = "anonymized",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "anonymized", default, skip_serializing_if = "Option::is_none")]
     pub anonymized: Option<bool>,
-    #[serde(
-        rename = "appointment_date",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "appointment_date", default, skip_serializing_if = "Option::is_none")]
     pub appointment_date: Option<String>,
-    #[serde(
-        rename = "business_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "business_id", default, skip_serializing_if = "Option::is_none")]
     pub business_id: Option<i64>,
     #[serde(rename = "created", default, skip_serializing_if = "Option::is_none")]
     pub created: Option<String>,
@@ -315,17 +175,9 @@ pub struct ModelBooksyBusinessReview {
     pub photos: Option<Vec<ModelBooksyReviewPhotoRef>>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<i64>,
-    #[serde(
-        rename = "reply_content",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reply_content", default, skip_serializing_if = "Option::is_none")]
     pub reply_content: Option<String>,
-    #[serde(
-        rename = "reply_updated",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reply_updated", default, skip_serializing_if = "Option::is_none")]
     pub reply_updated: Option<String>,
     #[serde(rename = "services", default, skip_serializing_if = "Option::is_none")]
     pub services: Option<Vec<ModelBooksyReviewService>>,
@@ -349,11 +201,7 @@ pub struct ModelBooksyBusinessReview {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyBusinessReviewPhotosResponse {
-    #[serde(
-        rename = "business_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "business_id", default, skip_serializing_if = "Option::is_none")]
     pub business_id: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
@@ -375,19 +223,11 @@ pub struct ModelBooksyBusinessReviewPhotosResponse {
 pub struct ModelBooksyBusinessReviewsResponse {
     #[serde(rename = "business", default, skip_serializing_if = "Option::is_none")]
     pub business: Option<ModelBooksyReviewBusiness>,
-    #[serde(
-        rename = "business_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "business_id", default, skip_serializing_if = "Option::is_none")]
     pub business_id: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(
-        rename = "filtered_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "filtered_count", default, skip_serializing_if = "Option::is_none")]
     pub filtered_count: Option<i64>,
     #[serde(rename = "has_more", default, skip_serializing_if = "Option::is_none")]
     pub has_more: Option<bool>,
@@ -397,39 +237,19 @@ pub struct ModelBooksyBusinessReviewsResponse {
     pub page_size: Option<i64>,
     #[serde(rename = "rating", default, skip_serializing_if = "Option::is_none")]
     pub rating: Option<String>,
-    #[serde(
-        rename = "rating_counts",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "rating_counts", default, skip_serializing_if = "Option::is_none")]
     pub rating_counts: Option<ModelBooksyReviewRankCounts>,
     #[serde(rename = "reviews", default, skip_serializing_if = "Option::is_none")]
     pub reviews: Option<Vec<ModelBooksyBusinessReview>>,
-    #[serde(
-        rename = "reviews_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_count", default, skip_serializing_if = "Option::is_none")]
     pub reviews_count: Option<i64>,
-    #[serde(
-        rename = "reviews_rank",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_rank", default, skip_serializing_if = "Option::is_none")]
     pub reviews_rank: Option<f64>,
-    #[serde(
-        rename = "reviews_stars",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_stars", default, skip_serializing_if = "Option::is_none")]
     pub reviews_stars: Option<i64>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(
-        rename = "staffer_ids",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "staffer_ids", default, skip_serializing_if = "Option::is_none")]
     pub staffer_ids: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -437,53 +257,25 @@ pub struct ModelBooksyBusinessReviewsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyBusinessService {
-    #[serde(
-        rename = "category_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "category_name", default, skip_serializing_if = "Option::is_none")]
     pub category_name: Option<String>,
-    #[serde(
-        rename = "description",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "online_service",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "online_service", default, skip_serializing_if = "Option::is_none")]
     pub online_service: Option<bool>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<f64>,
-    #[serde(
-        rename = "service_price",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "service_price", default, skip_serializing_if = "Option::is_none")]
     pub service_price: Option<String>,
-    #[serde(
-        rename = "traveling_service",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "traveling_service", default, skip_serializing_if = "Option::is_none")]
     pub traveling_service: Option<bool>,
-    #[serde(
-        rename = "treatment_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "treatment_id", default, skip_serializing_if = "Option::is_none")]
     pub treatment_id: Option<i64>,
-    #[serde(
-        rename = "treatment_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "treatment_name", default, skip_serializing_if = "Option::is_none")]
     pub treatment_name: Option<String>,
     #[serde(rename = "variants", default, skip_serializing_if = "Option::is_none")]
     pub variants: Option<Vec<ModelBooksyServiceVariant>>,
@@ -493,105 +285,45 @@ pub struct ModelBooksyBusinessService {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyBusinessSummary {
-    #[serde(
-        rename = "accept_booksy_gift_cards",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "accept_booksy_gift_cards", default, skip_serializing_if = "Option::is_none")]
     pub accept_booksy_gift_cards: Option<bool>,
-    #[serde(
-        rename = "accept_booksy_pay",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "accept_booksy_pay", default, skip_serializing_if = "Option::is_none")]
     pub accept_booksy_pay: Option<bool>,
-    #[serde(
-        rename = "best_of_booksy_badge",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "best_of_booksy_badge", default, skip_serializing_if = "Option::is_none")]
     pub best_of_booksy_badge: Option<String>,
-    #[serde(
-        rename = "contact_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "contact_name", default, skip_serializing_if = "Option::is_none")]
     pub contact_name: Option<String>,
-    #[serde(
-        rename = "cover_image",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "cover_image", default, skip_serializing_if = "Option::is_none")]
     pub cover_image: Option<String>,
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<f64>,
-    #[serde(
-        rename = "has_online_services",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_online_services", default, skip_serializing_if = "Option::is_none")]
     pub has_online_services: Option<bool>,
-    #[serde(
-        rename = "has_online_vouchers",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_online_vouchers", default, skip_serializing_if = "Option::is_none")]
     pub has_online_vouchers: Option<bool>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(
-        rename = "is_recommended",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_recommended", default, skip_serializing_if = "Option::is_none")]
     pub is_recommended: Option<bool>,
     #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
     pub location: Option<ModelBooksyBusinessLocation>,
-    #[serde(
-        rename = "logo_image",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "logo_image", default, skip_serializing_if = "Option::is_none")]
     pub logo_image: Option<String>,
-    #[serde(
-        rename = "low_availability",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "low_availability", default, skip_serializing_if = "Option::is_none")]
     pub low_availability: Option<bool>,
-    #[serde(
-        rename = "max_discount_rate",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "max_discount_rate", default, skip_serializing_if = "Option::is_none")]
     pub max_discount_rate: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "primary_category",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "primary_category", default, skip_serializing_if = "Option::is_none")]
     pub primary_category: Option<i64>,
     #[serde(rename = "promoted", default, skip_serializing_if = "Option::is_none")]
     pub promoted: Option<bool>,
-    #[serde(
-        rename = "reviews_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_count", default, skip_serializing_if = "Option::is_none")]
     pub reviews_count: Option<i64>,
-    #[serde(
-        rename = "reviews_rank",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_rank", default, skip_serializing_if = "Option::is_none")]
     pub reviews_rank: Option<f64>,
-    #[serde(
-        rename = "reviews_stars",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_stars", default, skip_serializing_if = "Option::is_none")]
     pub reviews_stars: Option<i64>,
     #[serde(rename = "score", default, skip_serializing_if = "Option::is_none")]
     pub score: Option<f64>,
@@ -605,71 +337,35 @@ pub struct ModelBooksyBusinessSummary {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyBusinessesResponse {
-    #[serde(
-        rename = "applied_treatment_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "applied_treatment_id", default, skip_serializing_if = "Option::is_none")]
     pub applied_treatment_id: Option<i64>,
-    #[serde(
-        rename = "businesses",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "businesses", default, skip_serializing_if = "Option::is_none")]
     pub businesses: Option<Vec<ModelBooksyBusinessSummary>>,
-    #[serde(
-        rename = "category_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "category_id", default, skip_serializing_if = "Option::is_none")]
     pub category_id: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(
-        rename = "has_next_page",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_next_page", default, skip_serializing_if = "Option::is_none")]
     pub has_next_page: Option<bool>,
     #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
     pub location: Option<ModelBooksyLocationDetails>,
-    #[serde(
-        rename = "location_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "location_id", default, skip_serializing_if = "Option::is_none")]
     pub location_id: Option<i64>,
-    #[serde(
-        rename = "location_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "location_name", default, skip_serializing_if = "Option::is_none")]
     pub location_name: Option<String>,
     #[serde(rename = "page", default, skip_serializing_if = "Option::is_none")]
     pub page: Option<i64>,
     #[serde(rename = "page_size", default, skip_serializing_if = "Option::is_none")]
     pub page_size: Option<i64>,
-    #[serde(
-        rename = "promoted_labels",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "promoted_labels", default, skip_serializing_if = "Option::is_none")]
     pub promoted_labels: Option<ModelBooksyPromotedLabels>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
-    #[serde(
-        rename = "total_capped",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "total_capped", default, skip_serializing_if = "Option::is_none")]
     pub total_capped: Option<bool>,
-    #[serde(
-        rename = "treatment_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "treatment_id", default, skip_serializing_if = "Option::is_none")]
     pub treatment_id: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -677,11 +373,7 @@ pub struct ModelBooksyBusinessesResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyCategoriesResponse {
-    #[serde(
-        rename = "categories",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
     pub categories: Option<Vec<ModelBooksyCategory>>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
@@ -713,11 +405,7 @@ pub struct ModelBooksyCoordinates {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyLocationDetails {
-    #[serde(
-        rename = "businesses_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "businesses_count", default, skip_serializing_if = "Option::is_none")]
     pub businesses_count: Option<i64>,
     #[serde(rename = "child_ids", default, skip_serializing_if = "Option::is_none")]
     pub child_ids: Option<Vec<i64>>,
@@ -731,11 +419,7 @@ pub struct ModelBooksyLocationDetails {
     pub longitude: Option<f64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "parent_ids",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "parent_ids", default, skip_serializing_if = "Option::is_none")]
     pub parent_ids: Option<Vec<i64>>,
     #[serde(rename = "slug", default, skip_serializing_if = "Option::is_none")]
     pub slug: Option<String>,
@@ -747,11 +431,7 @@ pub struct ModelBooksyLocationDetails {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyOpenHour {
-    #[serde(
-        rename = "day_of_week",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "day_of_week", default, skip_serializing_if = "Option::is_none")]
     pub day_of_week: Option<i64>,
     #[serde(rename = "open_from", default, skip_serializing_if = "Option::is_none")]
     pub open_from: Option<String>,
@@ -763,29 +443,13 @@ pub struct ModelBooksyOpenHour {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyPromotedLabels {
-    #[serde(
-        rename = "promoted_hint",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "promoted_hint", default, skip_serializing_if = "Option::is_none")]
     pub promoted_hint: Option<String>,
-    #[serde(
-        rename = "promoted_label",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "promoted_label", default, skip_serializing_if = "Option::is_none")]
     pub promoted_label: Option<String>,
-    #[serde(
-        rename = "recommended_hint",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "recommended_hint", default, skip_serializing_if = "Option::is_none")]
     pub recommended_hint: Option<String>,
-    #[serde(
-        rename = "recommended_label",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "recommended_label", default, skip_serializing_if = "Option::is_none")]
     pub recommended_label: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -813,33 +477,17 @@ pub struct ModelBooksyRegion {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyReviewBusiness {
-    #[serde(
-        rename = "full_address",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "full_address", default, skip_serializing_if = "Option::is_none")]
     pub full_address: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "reviews_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_count", default, skip_serializing_if = "Option::is_none")]
     pub reviews_count: Option<i64>,
-    #[serde(
-        rename = "reviews_stars",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "reviews_stars", default, skip_serializing_if = "Option::is_none")]
     pub reviews_stars: Option<i64>,
-    #[serde(
-        rename = "thumbnail_photo",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "thumbnail_photo", default, skip_serializing_if = "Option::is_none")]
     pub thumbnail_photo: Option<String>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -849,11 +497,7 @@ pub struct ModelBooksyReviewBusiness {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyReviewFeedback {
-    #[serde(
-        rename = "inappropriate",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "inappropriate", default, skip_serializing_if = "Option::is_none")]
     pub inappropriate: Option<i64>,
     #[serde(rename = "no", default, skip_serializing_if = "Option::is_none")]
     pub no: Option<i64>,
@@ -931,17 +575,9 @@ pub struct ModelBooksyReviewService {
     pub id: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(
-        rename = "service_variant_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "service_variant_id", default, skip_serializing_if = "Option::is_none")]
     pub service_variant_id: Option<i64>,
-    #[serde(
-        rename = "treatment_id",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "treatment_id", default, skip_serializing_if = "Option::is_none")]
     pub treatment_id: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -961,11 +597,7 @@ pub struct ModelBooksyReviewStaffer {
 pub struct ModelBooksyReviewUser {
     #[serde(rename = "avatar", default, skip_serializing_if = "Option::is_none")]
     pub avatar: Option<String>,
-    #[serde(
-        rename = "first_name",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "first_name", default, skip_serializing_if = "Option::is_none")]
     pub first_name: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
@@ -997,11 +629,7 @@ pub struct ModelBooksyServiceVariant {
     pub id: Option<i64>,
     #[serde(rename = "price", default, skip_serializing_if = "Option::is_none")]
     pub price: Option<f64>,
-    #[serde(
-        rename = "service_price",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "service_price", default, skip_serializing_if = "Option::is_none")]
     pub service_price: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -1015,11 +643,7 @@ pub struct ModelBooksySuggestedBusiness {
     pub address: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<i64>,
-    #[serde(
-        rename = "is_b_listing",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "is_b_listing", default, skip_serializing_if = "Option::is_none")]
     pub is_b_listing: Option<bool>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -1037,11 +661,7 @@ pub struct ModelBooksySuggestion {
     pub business: Option<ModelBooksySuggestedBusiness>,
     #[serde(rename = "label", default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
-    #[serde(
-        rename = "object_type",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "object_type", default, skip_serializing_if = "Option::is_none")]
     pub object_type: Option<String>,
     #[serde(rename = "treatment", default, skip_serializing_if = "Option::is_none")]
     pub treatment: Option<ModelBooksyTreatment>,
@@ -1065,39 +685,19 @@ pub struct ModelBooksyTreatment {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBooksyTreatmentHintsResponse {
-    #[serde(
-        rename = "business_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "business_count", default, skip_serializing_if = "Option::is_none")]
     pub business_count: Option<i64>,
-    #[serde(
-        rename = "category_suggestion_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "category_suggestion_count", default, skip_serializing_if = "Option::is_none")]
     pub category_suggestion_count: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(
-        rename = "query_driven",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "query_driven", default, skip_serializing_if = "Option::is_none")]
     pub query_driven: Option<bool>,
-    #[serde(
-        rename = "suggestions",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "suggestions", default, skip_serializing_if = "Option::is_none")]
     pub suggestions: Option<Vec<ModelBooksySuggestion>>,
-    #[serde(
-        rename = "treatment_count",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "treatment_count", default, skip_serializing_if = "Option::is_none")]
     pub treatment_count: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1125,11 +725,7 @@ pub struct ModelBooksyTreatmentsResponse {
     pub country: Option<String>,
     #[serde(rename = "limit", default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<i64>,
-    #[serde(
-        rename = "treatments",
-        default,
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "treatments", default, skip_serializing_if = "Option::is_none")]
     pub treatments: Option<Vec<ModelBooksyTreatmentRecord>>,
     #[serde(rename = "truncated", default, skip_serializing_if = "Option::is_none")]
     pub truncated: Option<bool>,

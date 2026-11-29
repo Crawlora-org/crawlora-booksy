@@ -13,9 +13,7 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            booksy: BooksyApi {
-                inner: Arc::clone(&inner),
-            },
+            booksy: BooksyApi { inner: Arc::clone(&inner) },
         }
     }
 }
@@ -84,22 +82,13 @@ pub struct BooksyBusinessesParams {
     pub open_now: Option<bool>,
     #[serde(rename = "has_special_offers", skip_serializing_if = "Option::is_none")]
     pub has_special_offers: Option<bool>,
-    #[serde(
-        rename = "has_online_services",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_online_services", skip_serializing_if = "Option::is_none")]
     pub has_online_services: Option<bool>,
     #[serde(rename = "accept_booksy_pay", skip_serializing_if = "Option::is_none")]
     pub accept_booksy_pay: Option<bool>,
-    #[serde(
-        rename = "accept_booksy_gift_cards",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "accept_booksy_gift_cards", skip_serializing_if = "Option::is_none")]
     pub accept_booksy_gift_cards: Option<bool>,
-    #[serde(
-        rename = "has_traveling_services",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "has_traveling_services", skip_serializing_if = "Option::is_none")]
     pub has_traveling_services: Option<bool>,
     #[serde(rename = "business_ids", skip_serializing_if = "Option::is_none")]
     pub business_ids: Option<String>,
@@ -136,61 +125,40 @@ pub struct BooksyApi {
 
 impl BooksyApi {
     pub async fn business(&self, params: BooksyBusinessParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("booksy-business", &params, RequestOptions::default())
-            .await
+        self.inner.call("booksy-business", &params, RequestOptions::default()).await
     }
 
     pub async fn business_review_photos(
         &self,
         params: BooksyBusinessReviewPhotosParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner
-            .call(
-                "booksy-business-review-photos",
-                &params,
-                RequestOptions::default(),
-            )
-            .await
+        self.inner.call("booksy-business-review-photos", &params, RequestOptions::default()).await
     }
 
     pub async fn business_reviews(
         &self,
         params: BooksyBusinessReviewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner
-            .call(
-                "booksy-business-reviews",
-                &params,
-                RequestOptions::default(),
-            )
-            .await
+        self.inner.call("booksy-business-reviews", &params, RequestOptions::default()).await
     }
 
     pub async fn businesses(&self, params: BooksyBusinessesParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("booksy-businesses", &params, RequestOptions::default())
-            .await
+        self.inner.call("booksy-businesses", &params, RequestOptions::default()).await
     }
 
     pub async fn categories(&self, params: BooksyCategoriesParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("booksy-categories", &params, RequestOptions::default())
-            .await
+        self.inner.call("booksy-categories", &params, RequestOptions::default()).await
     }
 
     pub async fn treatment_hints(
         &self,
         params: BooksyTreatmentHintsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("booksy-treatment-hints", &params, RequestOptions::default())
-            .await
+        self.inner.call("booksy-treatment-hints", &params, RequestOptions::default()).await
     }
 
     pub async fn treatments(&self, params: BooksyTreatmentsParams) -> Result<ApiResponse, Error> {
-        self.inner
-            .call("booksy-treatments", &params, RequestOptions::default())
-            .await
+        self.inner.call("booksy-treatments", &params, RequestOptions::default()).await
     }
+
 }

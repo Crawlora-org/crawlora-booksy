@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/booksy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Crawlora Booksy API client with 7 endpoints for public business search, categories, services, and reviews",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=booksy-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-booksy/issues" },
