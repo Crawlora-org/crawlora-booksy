@@ -1,4 +1,4 @@
-use crawlora_booksy::{Client, BooksyCategoriesParams, ModelBooksyCategoriesResponseDoc};
+use crawlora_booksy::{BooksyCategoriesParams, Client, ModelBooksyCategoriesResponseDoc};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
