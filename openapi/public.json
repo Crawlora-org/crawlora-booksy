@@ -1495,13 +1495,6 @@
             "name": "country",
             "type": "string",
             "x-example": "us"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1606,13 +1599,6 @@
             "name": "page_size",
             "type": "integer",
             "x-example": 20
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1744,13 +1730,6 @@
             "name": "staffer_ids",
             "type": "string",
             "x-example": "1360048"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -1956,13 +1935,6 @@
             "name": "business_ids",
             "type": "string",
             "x-example": "421547,646877"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2039,13 +2011,6 @@
             "name": "country",
             "type": "string",
             "x-example": "us"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2130,13 +2095,6 @@
             "name": "country",
             "type": "string",
             "x-example": "us"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2227,13 +2185,6 @@
             "name": "country",
             "type": "string",
             "x-example": "us"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [

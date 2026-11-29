@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class BooksyClient(CrawloraClient):
     """Synchronous Booksy API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-booksy-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-booksy-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def business(self, **params: Any) -> Any:
@@ -55,7 +55,7 @@ class BooksyClient(CrawloraClient):
 class AsyncBooksyClient(AsyncCrawloraClient):
     """Asynchronous Booksy API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-booksy-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-booksy-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def business(self, **params: Any) -> Any:
