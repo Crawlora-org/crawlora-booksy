@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted Booksy API. It exposes 7 endpoint
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-booksy</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 

@@ -26,7 +26,7 @@ final class Client
     private ?\Closure $transport;
 
     public const PLATFORM = 'booksy';
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
     public const OPERATION_COUNT = 7;
     public const OPERATION_IDS = ["booksy-business", "booksy-business-review-photos", "booksy-business-reviews", "booksy-businesses", "booksy-categories", "booksy-treatment-hints", "booksy-treatments"];
 
@@ -57,7 +57,7 @@ JSON, true, 512, JSON_THROW_ON_ERROR);
         $url = $this->buildUrl($operation, $params);
         $headers = [
             'x-api-key: ' . $this->apiKey,
-            'User-Agent: crawlora-booksy-php/0.2.0',
+            'User-Agent: crawlora-booksy-php/0.3.0',
             'Accept: ' . (in_array('text/plain', $operation['produces'], true) ? 'application/json, text/plain' : 'application/json'),
         ];
         if ($payload !== null) {

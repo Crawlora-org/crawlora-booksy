@@ -122,6 +122,7 @@ ModelBooksyBusinessesResponse = TypedDict('ModelBooksyBusinessesResponse', {
     'businesses': NotRequired[list[ModelBooksyBusinessSummary]],
     'category_id': NotRequired[int],
     'country': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'has_next_page': NotRequired[bool],
     'location': NotRequired[ModelBooksyLocationDetails],
     'location_id': NotRequired[int],
@@ -161,13 +162,16 @@ ModelBooksyBusinessSummary = TypedDict('ModelBooksyBusinessSummary', {
     'best_of_booksy_badge': NotRequired[str],
     'contact_name': NotRequired[str],
     'cover_image': NotRequired[str],
+    'cover_images': NotRequired[list[ModelBooksyListingImage]],
     'distance': NotRequired[float],
+    'extras': NotRequired[dict[str, Any]],
     'has_online_services': NotRequired[bool],
     'has_online_vouchers': NotRequired[bool],
     'id': NotRequired[int],
     'is_recommended': NotRequired[bool],
     'location': NotRequired[ModelBooksyBusinessLocation],
     'logo_image': NotRequired[str],
+    'logo_images': NotRequired[list[str]],
     'low_availability': NotRequired[bool],
     'max_discount_rate': NotRequired[int],
     'name': NotRequired[str],
@@ -190,6 +194,13 @@ ModelBooksyBusinessLocation = TypedDict('ModelBooksyBusinessLocation', {
 ModelBooksyCoordinates = TypedDict('ModelBooksyCoordinates', {
     'latitude': NotRequired[float],
     'longitude': NotRequired[float],
+}, total=False)
+
+ModelBooksyListingImage = TypedDict('ModelBooksyListingImage', {
+    'height': NotRequired[int],
+    'order': NotRequired[int],
+    'url': NotRequired[str],
+    'width': NotRequired[int],
 }, total=False)
 
 ModelBooksyBusinessReviewsResponseDoc = TypedDict('ModelBooksyBusinessReviewsResponseDoc', {
@@ -328,6 +339,7 @@ ModelBooksyBusinessResponseDoc = TypedDict('ModelBooksyBusinessResponseDoc', {
 ModelBooksyBusinessResponse = TypedDict('ModelBooksyBusinessResponse', {
     'business': NotRequired[ModelBooksyBusinessDetail],
     'country': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'legal_footer_visible': NotRequired[bool],
 }, total=False)
 
@@ -342,6 +354,7 @@ ModelBooksyBusinessDetail = TypedDict('ModelBooksyBusinessDetail', {
     'contact_name': NotRequired[str],
     'credit_cards': NotRequired[str],
     'description': NotRequired[str],
+    'extras': NotRequired[dict[str, Any]],
     'facebook_link': NotRequired[str],
     'has_online_services': NotRequired[bool],
     'has_online_vouchers': NotRequired[bool],

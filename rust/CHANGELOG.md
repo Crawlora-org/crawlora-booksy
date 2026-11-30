@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-11-30
+
+- Updated operation contracts: booksy-business, booksy-businesses.
+
 ## 0.2.0 — 2026-11-30
 
 - Updated operation contracts: booksy-business, booksy-business-review-photos, booksy-business-reviews, booksy-businesses, booksy-categories, booksy-treatment-hints, booksy-treatments.

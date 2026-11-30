@@ -99,6 +99,10 @@
           "description": "Partner-written description.",
           "type": "string"
         },
+        "extras": {
+          "description": "Extras carries every member of the business record the typed detail does\nnot model: deposit and prepayment policy (`deposit`, `deposit_policy`,\n`has_prepayment`, `has_cancellation_fee`), booking limits\n(`booking_max_lead_time`, `booking_max_modification_time`), payment and\ngift-card flags (`has_payments`, `has_booksy_pay`, `has_giftcard`,\n`has_partner_payments`), feature flags (`has_addons`, `has_questions`,\n`has_custom_forms`, `has_combo_services`, `has_mobile_services`),\n`ecommerce_link`, photo counts and galleries, `contexts`,\n`internal_name`, per-service combo, addon and discount fields, and\nanything else Booksy sends. It mirrors the upstream record; arrays align\nby index with `null` where an element has nothing extra.",
+          "type": "object"
+        },
         "facebook_link": {
           "type": "string"
         },
@@ -285,6 +289,10 @@
         "country": {
           "example": "us",
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every top-level member of the business response the typed\nresult does not model. The business record carries its own extras.",
+          "type": "object"
         },
         "legal_footer_visible": {
           "description": "True when the market wants the legal footer shown on the profile.",
@@ -568,10 +576,21 @@
           "description": "Cover photo and logo, when the business has them. Image arrays are not\nreturned; these are the first usable URL of each kind.",
           "type": "string"
         },
+        "cover_images": {
+          "description": "CoverImages lists every cover image the listing returns for the business\n(CoverImage above is the first one), in upstream order.",
+          "items": {
+            "$ref": "#/definitions/booksy.ListingImage"
+          },
+          "type": "array"
+        },
         "distance": {
           "description": "Distance in metres from the requested location, when the server computed\none. Null on queries that carry no geographic origin.",
           "example": 1542,
           "type": "number"
+        },
+        "extras": {
+          "description": "Extras carries every member of the listing record the typed summary does\nnot model: the record's `reviews` array, `tags`, `thumbnails`,\n`treatment_service_categories`, `inspiration`, `boost_phrase`, `lat`,\n`lon`, `search_name`, `county`, and anything else Booksy sends. It\nmirrors the upstream record; arrays align by index with `null` where an\nelement has nothing extra.",
+          "type": "object"
         },
         "has_online_services": {
           "example": false,
@@ -599,6 +618,13 @@
         },
         "logo_image": {
           "type": "string"
+        },
+        "logo_images": {
+          "description": "LogoImages lists every logo URL the listing returns (LogoImage above is\nthe first one).",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "low_availability": {
           "description": "Availability hints the app shows as badges. They are the marketplace's own\nflags, not a bookable slot.",
@@ -674,6 +700,10 @@
         "country": {
           "example": "us",
           "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the listing response the typed result does\nnot model (for example `suggest_regions`, `canonical_parent` and any new\ntop-level key). The business records carry their own extras.",
+          "type": "object"
         },
         "has_next_page": {
           "description": "True when this page was full, which is the only \"more pages\" signal the\nupstream offers. A past-end page is empty with has_next_page=false.",
@@ -774,6 +804,23 @@
         "longitude": {
           "example": -74.005941,
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "booksy.ListingImage": {
+      "properties": {
+        "height": {
+          "type": "integer"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
         }
       },
       "type": "object"
@@ -1458,7 +1505,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one Booksy (booksy.com) business: name, slug, description, the website's own listing path token (`<businessId>_<slug>_<categorySlug>_<cityId>_<citySlug>`, served by the app and usable to join the two surfaces), every category with its web slug, the geographic chain from country down to zip with numeric ids, address and coordinates, cover and logo images, the complete partner-defined service menu with prices and durations, opening hours, amenities, booking policy text, public contact links and aggregate review scores. This is the Android app's JSON detail route (`/core/v2/customer_api/businesses/{id}/`), so one business costs a few tens of kilobytes instead of a rendered page. An unknown id is a 404. The record's staff array and contact name are returned as the app publishes them (staff is an empty array when the business lists none). Review text and reviewer identities are served by booksy-business-reviews; client records and any availability, booking or payment data are never returned.",
+        "description": "Returns one Booksy (booksy.com) business: name, slug, description, the website's own listing path token (`<businessId>_<slug>_<categorySlug>_<cityId>_<citySlug>`, served by the app and usable to join the two surfaces), every category with its web slug, the geographic chain from country down to zip with numeric ids, address and coordinates, cover and logo images, the complete partner-defined service menu with prices and durations, opening hours, amenities, booking policy text, public contact links and aggregate review scores. This is the Android app's JSON detail route (`/core/v2/customer_api/businesses/{id}/`), so one business costs a few tens of kilobytes instead of a rendered page. An unknown id is a 404. The record's staff array and contact name are returned as the app publishes them (staff is an empty array when the business lists none). Review text and reviewer identities are also served by booksy-business-reviews. Every other member of the record is returned in extras as the app publishes it: the deposit and prepayment block, booking limits, payment and gift-card flags, feature flags and per-service combo, addon and discount fields.",
         "operationId": "booksy-business",
         "parameters": [
           {
@@ -1783,7 +1830,7 @@
         "consumes": [
           "application/json"
         ],
-        "description": "Returns one page of Booksy's (booksy.com) salon and barber marketplace for a country, filtered by a top-level category, a treatment id or a free-text query, and optionally scoped to a location. This reads the Android customer app's own JSON API (`https://{country}.booksy.com/core/v2/customer_api/businesses/`), which is offset-paginated: page_size is honoured up to 100 (larger values are silently clamped, so they are rejected here) and total is the marketplace's own match count. total saturates at 10000, and total_capped reports when the number is a ceiling rather than an exact count. category and treatment are INTEGER ids — a slug is rejected upstream — taken from booksy-categories and booksy-treatment-hints respectively; they may be combined. The listing filters the app's own client sends are supported as well: sort_order (distance, score, top_rated, by_ids — by_ids requires business_ids and returns the businesses in the order supplied; score is the default ranking and returns the same order as no sort_order), gender (M, F, R — it reorders the page for a stated client gender but does not filter it, so total is unchanged, and an unrecognised value is rejected here because Booksy silently ignores it), open_now, has_special_offers, has_online_services, accept_booksy_pay, accept_booksy_gift_cards and has_traveling_services (booleans that restrict the page to businesses open now, running an offer, selling online, taking Booksy Pay, taking gift cards or travelling to the client; open_now is sent upstream as 1/0 because Booksy rejects true/false on it, and the other five take the true/false spelling), and business_ids (a comma-separated bulk lookup of at most 100 ids, which also satisfies the requirement for one of category, treatment or query). location_id and location_name are alternatives, and an unknown location_name is not an error: the server silently falls back to the whole country, so read the response's location node instead of assuming the name was applied. A page past the end is an honest empty businesses array with total intact; page 0 is rejected. Records carry catalogue metadata, geo, promotion flags and aggregate review scores only — never reviews, reviewer identities, staff or availability. Each record also carries the business staff array exactly as the app publishes it (an empty array when none is listed).",
+        "description": "Returns one page of Booksy's (booksy.com) salon and barber marketplace for a country, filtered by a top-level category, a treatment id or a free-text query, and optionally scoped to a location. This reads the Android customer app's own JSON API (`https://{country}.booksy.com/core/v2/customer_api/businesses/`), which is offset-paginated: page_size is honoured up to 100 (larger values are silently clamped, so they are rejected here) and total is the marketplace's own match count. total saturates at 10000, and total_capped reports when the number is a ceiling rather than an exact count. category and treatment are INTEGER ids — a slug is rejected upstream — taken from booksy-categories and booksy-treatment-hints respectively; they may be combined. The listing filters the app's own client sends are supported as well: sort_order (distance, score, top_rated, by_ids — by_ids requires business_ids and returns the businesses in the order supplied; score is the default ranking and returns the same order as no sort_order), gender (M, F, R — it reorders the page for a stated client gender but does not filter it, so total is unchanged, and an unrecognised value is rejected here because Booksy silently ignores it), open_now, has_special_offers, has_online_services, accept_booksy_pay, accept_booksy_gift_cards and has_traveling_services (booleans that restrict the page to businesses open now, running an offer, selling online, taking Booksy Pay, taking gift cards or travelling to the client; open_now is sent upstream as 1/0 because Booksy rejects true/false on it, and the other five take the true/false spelling), and business_ids (a comma-separated bulk lookup of at most 100 ids, which also satisfies the requirement for one of category, treatment or query). location_id and location_name are alternatives, and an unknown location_name is not an error: the server silently falls back to the whole country, so read the response's location node instead of assuming the name was applied. A page past the end is an honest empty businesses array with total intact; page 0 is rejected. Records carry catalogue metadata, geo, promotion flags and aggregate review scores, every cover and logo image, and in extras every other member of the upstream listing record (the embedded reviews sample, tags, thumbnails, treatment categories and anything else Booksy sends). Each record also carries the business staff array exactly as the app publishes it (an empty array when none is listed).",
         "operationId": "booksy-businesses",
         "parameters": [
           {

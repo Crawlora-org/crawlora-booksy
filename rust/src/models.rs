@@ -101,6 +101,8 @@ pub struct ModelBooksyBusinessDetail {
         skip_serializing_if = "Option::is_none"
     )]
     pub description: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "facebook_link",
         default,
@@ -275,6 +277,8 @@ pub struct ModelBooksyBusinessResponse {
     pub business: Option<ModelBooksyBusinessDetail>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "legal_footer_visible",
         default,
@@ -523,8 +527,16 @@ pub struct ModelBooksyBusinessSummary {
         skip_serializing_if = "Option::is_none"
     )]
     pub cover_image: Option<String>,
+    #[serde(
+        rename = "cover_images",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cover_images: Option<Vec<ModelBooksyListingImage>>,
     #[serde(rename = "distance", default, skip_serializing_if = "Option::is_none")]
     pub distance: Option<f64>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "has_online_services",
         default,
@@ -553,6 +565,12 @@ pub struct ModelBooksyBusinessSummary {
         skip_serializing_if = "Option::is_none"
     )]
     pub logo_image: Option<String>,
+    #[serde(
+        rename = "logo_images",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub logo_images: Option<Vec<String>>,
     #[serde(
         rename = "low_availability",
         default,
@@ -625,6 +643,8 @@ pub struct ModelBooksyBusinessesResponse {
     pub category_id: Option<i64>,
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
+    #[serde(rename = "extras", default, skip_serializing_if = "Option::is_none")]
+    pub extras: Option<serde_json::Value>,
     #[serde(
         rename = "has_next_page",
         default,
@@ -707,6 +727,20 @@ pub struct ModelBooksyCoordinates {
     pub latitude: Option<f64>,
     #[serde(rename = "longitude", default, skip_serializing_if = "Option::is_none")]
     pub longitude: Option<f64>,
+    #[serde(flatten)]
+    pub additional: BTreeMap<String, Value>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct ModelBooksyListingImage {
+    #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<i64>,
+    #[serde(rename = "order", default, skip_serializing_if = "Option::is_none")]
+    pub order: Option<i64>,
+    #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }

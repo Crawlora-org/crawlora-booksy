@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = BooksyClient
 AsyncClient = AsyncBooksyClient
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 DISPLAY_NAME = 'Booksy'
 PLATFORM = 'booksy'
-CONTRACT_REVISION = 'sha256:8a694c31d400d371e9d22b5cb3c44a595e21ec970881d93f6b5cd23f57392c83'
+CONTRACT_REVISION = 'sha256:6be4ddb853d9245a10aa80f1704fffd5b783360530811d596920b98516d9cf4c'
 
 __all__ = [
     "BooksyClient", "AsyncBooksyClient", "Client", "AsyncClient",

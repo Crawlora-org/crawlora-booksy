@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted Booksy API. Access 7 API endpoi
 - Python: [`crawlora-booksy`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-booksy`](go.mod)
 - Ruby: [`crawlora-booksy`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-booksy:0.2.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-booksy:0.3.0`](java/README.md)
 - PHP: [`crawlora/booksy`](php/README.md)
 - Rust: [`crawlora-booksy`](rust/README.md)
 

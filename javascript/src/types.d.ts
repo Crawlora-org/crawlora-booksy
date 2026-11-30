@@ -97,6 +97,7 @@ export interface ModelBooksyBusinessesResponse {
   "businesses"?: Array<ModelBooksyBusinessSummary>;
   "category_id"?: number;
   "country"?: string;
+  "extras"?: Record<string, unknown>;
   "has_next_page"?: boolean;
   "location"?: ModelBooksyLocationDetails;
   "location_id"?: number;
@@ -136,13 +137,16 @@ export interface ModelBooksyBusinessSummary {
   "best_of_booksy_badge"?: string;
   "contact_name"?: string;
   "cover_image"?: string;
+  "cover_images"?: Array<ModelBooksyListingImage>;
   "distance"?: number;
+  "extras"?: Record<string, unknown>;
   "has_online_services"?: boolean;
   "has_online_vouchers"?: boolean;
   "id"?: number;
   "is_recommended"?: boolean;
   "location"?: ModelBooksyBusinessLocation;
   "logo_image"?: string;
+  "logo_images"?: Array<string>;
   "low_availability"?: boolean;
   "max_discount_rate"?: number;
   "name"?: string;
@@ -165,6 +169,13 @@ export interface ModelBooksyBusinessLocation {
 export interface ModelBooksyCoordinates {
   "latitude"?: number;
   "longitude"?: number;
+}
+
+export interface ModelBooksyListingImage {
+  "height"?: number;
+  "order"?: number;
+  "url"?: string;
+  "width"?: number;
 }
 
 export interface ModelBooksyBusinessReviewsResponseDoc {
@@ -303,6 +314,7 @@ export interface ModelBooksyBusinessResponseDoc {
 export interface ModelBooksyBusinessResponse {
   "business"?: ModelBooksyBusinessDetail;
   "country"?: string;
+  "extras"?: Record<string, unknown>;
   "legal_footer_visible"?: boolean;
 }
 
@@ -317,6 +329,7 @@ export interface ModelBooksyBusinessDetail {
   "contact_name"?: string;
   "credit_cards"?: string;
   "description"?: string;
+  "extras"?: Record<string, unknown>;
   "facebook_link"?: string;
   "has_online_services"?: boolean;
   "has_online_vouchers"?: boolean;
