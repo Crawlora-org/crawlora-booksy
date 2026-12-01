@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-booksy"
   spec.version = Crawlora::Booksy::VERSION
   spec.summary = "Booksy API client for Crawlora (7 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Booksy API. Covers public business search, categories, services, and reviews across 7 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted Booksy API. Access public business search, categories, services, and reviews. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"

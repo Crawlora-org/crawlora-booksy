@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/booksy",
   "version": "0.3.0",
-  "description": "Crawlora Booksy API client with 7 endpoints for public business search, categories, services, and reviews",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Booksy API. Access public business search, categories, services, and reviews.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=booksy-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-booksy/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "booksy", "booksy-api", "booksy-scraper", "booksy-data", "booksy-public-business-search", "booksy-categories", "booksy-services", "booksy-reviews"],
