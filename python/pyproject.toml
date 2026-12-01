@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-booksy"
 version = "0.3.0"
-description = "Crawlora Booksy API client with 7 endpoints for public business search, categories, services, and reviews"
+description = "Python client for Crawlora's hosted Booksy API. Access public business search, categories, services, and reviews."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "booksy", "booksy-api", "booksy-scraper", "booksy-data", "booksy-public-business-search", "booksy-categories", "booksy-services", "booksy-reviews"]
 requires-python = ">=3.10"
